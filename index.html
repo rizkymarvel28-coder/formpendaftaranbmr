@@ -142,30 +142,28 @@
       <p>Isi data diri untuk pendataan anggota & ID Card</p>
     </div>
 
-    <!-- GANTI ACTION DENGAN URL formResponse GOOGLE FORM -->
-    <form id="ultrasForm" action="https://docs.google.com/forms/u/0/d/e/PASTE_FORM_ID_DISINI/formResponse" method="POST" target="hidden_iframe" onsubmit="submitted=true;">
+    <!-- LINK ACTION OTOMATIS KE GOOGLE FORM -->
+    <form id="ultrasForm" action="https://docs.google.com/forms/d/e/1FAIpQLSdylEneS3Wty9qZ1y3HLFBoYTO-DvhyX4lnMcGmNT4ENrpd7g/formResponse" method="POST" target="hidden_iframe" onsubmit="submitted=true;">
       
       <div class="form-group">
         <label for="nama">Nama Lengkap</label>
-        <!-- GANTI name DENGAN entry.XXXXXXXXX NAMA -->
-        <input type="text" id="nama" name="entry.123456789" placeholder="Contoh: Ahmad Rizky" required>
+        <input type="text" id="nama" name="entry.582073117" placeholder="Contoh: Ahmad Rizky" required>
       </div>
 
       <div class="form-group">
         <label for="kelas">Kelas</label>
-        <!-- GANTI name DENGAN entry.XXXXXXXXX KELAS -->
-        <input type="text" id="kelas" name="entry.987654321" placeholder="Contoh: XI TJKT 3" required>
+        <input type="text" id="kelas" name="entry.435900859" placeholder="Contoh: XI TJKT 3" required>
       </div>
 
       <div class="form-group">
         <label for="alasan">Alasan Bergabung</label>
-        <!-- GANTI name DENGAN entry.XXXXXXXXX ALASAN -->
-        <textarea id="alasan" name="entry.555555555" placeholder="Tuliskan alasan ingin bergabung..." required></textarea>
+        <textarea id="alasan" name="entry.319953792" placeholder="Tuliskan alasan ingin bergabung..." required></textarea>
       </div>
 
-      <button type="submit">Kirim Data</button>
+      <button type="submit">KIRIM DATA</button>
     </form>
 
+    <!-- Invisible iframe agar halaman tidak berpindah saat dikirim -->
     <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;" onload="if(submitted){alert('Pendaftaran Berhasil Terkirim!'); document.getElementById('ultrasForm').reset();}"></iframe>
   </div>
 
