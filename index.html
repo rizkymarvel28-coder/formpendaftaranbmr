@@ -308,25 +308,25 @@ textarea {
     title="Pengiriman formulir"
   ></iframe>
 
-  <!-- HALAMAN BERHASIL -->
+  <!-- HALAMAN KONFIRMASI -->
 
   <div class="hasil" id="hasil" hidden>
 
     <h2>✓ PENGIRIMAN SELESAI!</h2>
 
     <p>
-      Permintaan pengiriman formulir telah mendapatkan
-      respons dari Google Forms.
+      Terima kasih sudah mendaftar menjadi
+      bagian dari keluarga besar ULTRAS BMR.
     </p>
 
     <p>
-      Silakan pastikan nama kamu sudah muncul
-      pada tab Respons Google Forms.
+      Pastikan data pendaftaran kamu sudah
+      tercatat pada Google Forms.
     </p>
 
     <p>
-      Jika data sudah tercatat, kamu bisa bergabung
-      bersama keluarga besar Ultras BMR melalui grup WhatsApp.
+      Sekarang kamu bisa bergabung bersama
+      keluarga besar Ultras BMR melalui grup WhatsApp.
     </p>
 
     <a
@@ -362,24 +362,20 @@ const frame = document.getElementById("googleFormFrame");
 const judulForm = document.getElementById("judulForm");
 
 let sedangMengirim = false;
-let frameSiap = false;
 let batasWaktu;
+let waktuKirim = 0;
 
 // ===================================
-// PERSIAPAN GOOGLE FORM FRAME
+// RESPONS GOOGLE FORMS
 // ===================================
 
 frame.addEventListener("load", function() {
-
-  frameSiap = true;
 
   if (!sedangMengirim) return;
 
   clearTimeout(batasWaktu);
 
   sedangMengirim = false;
-
-  // TAMPILKAN KONFIRMASI RESPONS
 
   form.hidden = true;
   judulForm.hidden = true;
@@ -393,7 +389,7 @@ frame.addEventListener("load", function() {
 });
 
 // ===================================
-// KETIKA SISWA MENDAFTAR
+// PROSES PENDAFTARAN
 // ===================================
 
 form.addEventListener("submit", function(e) {
@@ -408,22 +404,13 @@ form.addEventListener("submit", function(e) {
     return;
   }
 
-  if (!frameSiap) {
-    e.preventDefault();
-
-    alert(
-      "Mohon tunggu sebentar sampai sistem pendaftaran siap."
-    );
-
-    return;
-  }
-
   sedangMengirim = true;
+  waktuKirim = Date.now();
 
   tombol.disabled = true;
   tombol.textContent = "MENGIRIM DATA...";
 
-  // BATAS WAKTU PENGIRIMAN
+  // BATAS WAKTU 30 DETIK
 
   batasWaktu = setTimeout(function() {
 
@@ -432,25 +419,18 @@ form.addEventListener("submit", function(e) {
     sedangMengirim = false;
 
     tombol.disabled = false;
-
     tombol.textContent = "COBA DAFTAR LAGI →";
 
     alert(
       "Respons Google Forms belum terdeteksi. " +
-      "Silakan periksa tab Respons Google Forms " +
-      "sebelum mencoba mengirim ulang."
+      "Periksa tab Respons Google Forms sebelum mengirim ulang."
     );
 
   }, 30000);
 
 });
 
-// ===================================
-// SISTEM SELESAI
-// ===================================
-
 </script>
 
 </body>
-  </html>
-  
+</html>
