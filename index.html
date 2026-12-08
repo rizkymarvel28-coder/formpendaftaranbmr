@@ -18,40 +18,26 @@ body {
   color: white;
   min-height: 100vh;
   padding: 25px 15px;
-
   background:
-    linear-gradient(
-      rgba(0,0,0,0.42),
-      rgba(0,0,0,0.55)
-    ),
+    linear-gradient(rgba(0,0,0,0.42),rgba(0,0,0,0.55)),
     url("https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=1200")
     center center / cover fixed no-repeat;
-
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
-/* KOTAK UTAMA TRANSPARAN */
-
 .container {
   width: 100%;
   max-width: 470px;
-
   background: rgba(0,0,0,0.48);
-
   backdrop-filter: blur(3px);
   -webkit-backdrop-filter: blur(3px);
-
   border: 1px solid rgba(255,255,255,0.38);
   border-radius: 20px;
-
   padding: 30px 23px;
-
   box-shadow: 0 10px 40px rgba(0,0,0,0.35);
 }
-
-/* HEADER */
 
 .header {
   text-align: center;
@@ -97,8 +83,6 @@ body {
   line-height: 1.8;
 }
 
-/* FORMULIR */
-
 .form-title {
   font-size: 19px;
   font-weight: bold;
@@ -111,23 +95,16 @@ label {
   display: block;
   font-size: 14px;
   margin: 22px 0 10px;
-  font-weight: 500;
 }
-
-/* INPUT TRANSPARAN */
 
 input, textarea {
   width: 100%;
   padding: 16px;
-
   background: rgba(255,255,255,0.10);
-
   border: 1px solid rgba(255,255,255,0.38);
   border-radius: 10px;
-
   color: white;
   font-size: 15px;
-
   outline: none;
   font-family: Arial;
 }
@@ -137,8 +114,7 @@ input:focus, textarea:focus {
   background: rgba(255,255,255,0.16);
 }
 
-input::placeholder,
-textarea::placeholder {
+input::placeholder, textarea::placeholder {
   color: rgba(255,255,255,0.65);
 }
 
@@ -147,47 +123,30 @@ textarea {
   resize: vertical;
 }
 
-/* TOMBOL DAFTAR */
-
 .submit {
   width: 100%;
   padding: 18px;
-
   margin-top: 28px;
-
   background: white;
   color: black;
-
   border: none;
   border-radius: 9px;
-
   font-size: 15px;
   font-weight: 900;
   letter-spacing: 1px;
-
   cursor: pointer;
-  transition: 0.2s;
-}
-
-.submit:active {
-  transform: scale(0.98);
 }
 
 .submit:disabled {
   opacity: 0.6;
 }
 
-/* HASIL PENDAFTARAN */
-
 .hasil {
   margin-top: 25px;
   padding: 23px 17px;
-
   background: rgba(0,0,0,0.48);
-
   border: 1px solid rgba(255,255,255,0.4);
   border-radius: 12px;
-
   text-align: center;
 }
 
@@ -206,19 +165,14 @@ textarea {
 .wa-button {
   display: block;
   width: 100%;
-
   background: #16a34a;
   color: white;
-
   padding: 17px;
   border-radius: 9px;
-
   font-size: 13px;
   font-weight: bold;
   text-decoration: none;
 }
-
-/* FOOTER */
 
 .footer {
   text-align: center;
@@ -233,22 +187,17 @@ textarea {
   display: none !important;
 }
 
-/* TAMPILAN HP */
-
 @media(max-width:480px) {
   body {
     padding: 18px 12px;
   }
-
   .container {
     padding: 27px 19px;
   }
-
   .header h1 {
     font-size: 34px;
   }
 }
-
 </style>
 </head>
 
@@ -257,9 +206,7 @@ textarea {
 <div class="container">
 
   <div class="header">
-
     <div class="crown">♛</div>
-
     <h1>ULTRAS BMR</h1>
 
     <p class="subtitle">
@@ -274,61 +221,63 @@ textarea {
       Jadilah bagian dari keluarga besar Ultras BMR.
       Isi formulir untuk bergabung bersama kami.
     </p>
-
   </div>
 
   <div class="form-title">
     FORMULIR PENDAFTARAN
   </div>
 
-  <form id="formDaftar">
+  <form
+    id="formDaftar"
+    action="https://docs.google.com/forms/d/e/1FAIpQLSdylEneS3Wty9qZ1y3HLFBoYTO-DvhyX4lnMcGmNT4ENrpd7g/formResponse"
+    method="POST"
+    target="googleFormFrame"
+  >
 
     <label>Nama Lengkap</label>
-
     <input
       type="text"
-      id="nama"
+      name="entry.582073117"
       placeholder="Masukkan nama lengkap"
       maxlength="100"
       required
     >
 
     <label>Kelas</label>
-
     <input
       type="text"
-      id="kelas"
+      name="entry.435900859"
       placeholder="Contoh: XI TJKT 2"
       maxlength="30"
       required
     >
 
     <label>Alasan Mengikuti Ultras BMR</label>
-
     <textarea
-      id="alasan"
+      name="entry.319953792"
       placeholder="Mengapa kamu ingin bergabung?"
       maxlength="1000"
       required
     ></textarea>
 
-    <button
-      class="submit"
-      id="tombol"
-      type="submit"
-    >
+    <button class="submit" id="tombol" type="submit">
       DAFTAR SEKARANG →
     </button>
 
   </form>
 
-  <div class="hasil" id="hasil" hidden>
+  <iframe
+    name="googleFormFrame"
+    id="googleFormFrame"
+    style="display:none"
+  ></iframe>
 
-    <h2>✓ PENDAFTARAN TERKIRIM!</h2>
+  <div class="hasil" id="hasil" hidden>
+    <h2>PENDAFTARAN DIPROSES!</h2>
 
     <p>
-      Terima kasih sudah mendaftar.
-      Selamat datang di keluarga besar Ultras BMR!
+      Terima kasih sudah mengisi formulir
+      pendaftaran ULTRAS BMR.
     </p>
 
     <a
@@ -337,10 +286,15 @@ textarea {
       id="linkGrup"
       target="_blank"
       rel="noopener noreferrer"
+      hidden
     >
       BERGABUNG KE GRUP WHATSAPP
     </a>
 
+    <p id="pesanGrup" hidden>
+      Silakan hubungi admin untuk mendapatkan
+      link grup WhatsApp.
+    </p>
   </div>
 
   <div class="footer">
@@ -352,79 +306,59 @@ textarea {
 
 <script>
 
-// ==================================
-// PENGATURAN WEBSITE
-// ==================================
-
-// URL GOOGLE APPS SCRIPT
-const URL_SCRIPT = "MASUKKAN_URL_APPS_SCRIPT";
-
 // LINK GRUP WHATSAPP
 const LINK_GRUP = "MASUKKAN_LINK_GRUP_WA";
-
-// ==================================
-// SISTEM PENDAFTARAN
-// ==================================
 
 const form = document.getElementById("formDaftar");
 const tombol = document.getElementById("tombol");
 const hasil = document.getElementById("hasil");
+const frame = document.getElementById("googleFormFrame");
 
-form.addEventListener("submit", async function(e) {
+let sedangMengirim = false;
+let waktuKirim = 0;
 
-  e.preventDefault();
+frame.addEventListener("load", function() {
 
-  const nama = document.getElementById("nama").value.trim();
-  const kelas = document.getElementById("kelas").value.trim();
-  const alasan = document.getElementById("alasan").value.trim();
+  if (!sedangMengirim) return;
 
-  if (!nama || !kelas || !alasan) {
-    alert("Mohon lengkapi semua data!");
+  if (Date.now() - waktuKirim < 1000) return;
+
+  sedangMengirim = false;
+
+  form.hidden = true;
+  hasil.hidden = false;
+
+  const linkWA = document.getElementById("linkGrup");
+  const pesanWA = document.getElementById("pesanGrup");
+
+  if (LINK_GRUP.startsWith("https://chat.whatsapp.com/")) {
+    linkWA.href = LINK_GRUP;
+    linkWA.hidden = false;
+    pesanWA.hidden = true;
+  } else {
+    linkWA.hidden = true;
+    pesanWA.hidden = false;
+  }
+
+});
+
+form.addEventListener("submit", function(e) {
+
+  if (!form.reportValidity()) {
+    e.preventDefault();
     return;
   }
 
-  if (
-    URL_SCRIPT.includes("MASUKKAN_URL") ||
-    LINK_GRUP.includes("MASUKKAN_LINK")
-  ) {
-    alert("Pengaturan website belum dilengkapi!");
+  if (sedangMengirim) {
+    e.preventDefault();
     return;
   }
+
+  sedangMengirim = true;
+  waktuKirim = Date.now();
 
   tombol.disabled = true;
   tombol.textContent = "MENGIRIM DATA...";
-
-  try {
-
-    const data = new URLSearchParams();
-
-    data.append("nama", nama);
-    data.append("kelas", kelas);
-    data.append("alasan", alasan);
-
-    await fetch(URL_SCRIPT, {
-      method: "POST",
-      mode: "no-cors",
-      body: data
-    });
-
-    // Permintaan terkirim.
-    // Mode no-cors tidak dapat memverifikasi
-    // apakah data benar-benar tersimpan.
-
-    document.getElementById("linkGrup").href = LINK_GRUP;
-
-    form.hidden = true;
-    hasil.hidden = false;
-
-  } catch(error) {
-
-    alert("Pengiriman gagal. Silakan coba lagi.");
-
-    tombol.disabled = false;
-    tombol.textContent = "DAFTAR SEKARANG →";
-
-  }
 
 });
 
