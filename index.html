@@ -35,17 +35,12 @@ body {
 .container {
   width: 100%;
   max-width: 470px;
-
   background: rgba(0,0,0,0.48);
-
   backdrop-filter: blur(3px);
   -webkit-backdrop-filter: blur(3px);
-
   border: 1px solid rgba(255,255,255,0.38);
   border-radius: 20px;
-
   padding: 30px 23px;
-
   box-shadow: 0 10px 40px rgba(0,0,0,0.35);
 }
 
@@ -110,12 +105,9 @@ label {
 input, textarea {
   width: 100%;
   padding: 16px;
-
   background: rgba(255,255,255,0.10);
-
   border: 1px solid rgba(255,255,255,0.38);
   border-radius: 10px;
-
   color: white;
   font-size: 15px;
   outline: none;
@@ -141,22 +133,19 @@ textarea {
   width: 100%;
   padding: 18px;
   margin-top: 28px;
-
   background: white;
   color: black;
-
   border: none;
   border-radius: 9px;
-
   font-size: 15px;
   font-weight: 900;
   letter-spacing: 1px;
-
   cursor: pointer;
 }
 
 .submit:disabled {
   opacity: 0.6;
+  cursor: not-allowed;
 }
 
 /* KONFIRMASI */
@@ -164,12 +153,9 @@ textarea {
 .hasil {
   margin-top: 25px;
   padding: 25px 17px;
-
   background: rgba(0,0,0,0.48);
-
   border: 1px solid rgba(255,255,255,0.4);
   border-radius: 12px;
-
   text-align: center;
 }
 
@@ -188,17 +174,13 @@ textarea {
 .wa-button {
   display: block;
   width: 100%;
-
   background: #16a34a;
   color: white;
-
   padding: 17px;
   border-radius: 9px;
-
   font-size: 13px;
   font-weight: bold;
   text-decoration: none;
-
   transition: 0.2s;
 }
 
@@ -321,6 +303,7 @@ textarea {
   <iframe
     name="googleFormFrame"
     id="googleFormFrame"
+    src="about:blank"
     style="display:none"
     title="Pengiriman formulir"
   ></iframe>
@@ -329,16 +312,21 @@ textarea {
 
   <div class="hasil" id="hasil" hidden>
 
-    <h2>✓ PENDAFTARAN TERKIRIM!</h2>
+    <h2>✓ PENGIRIMAN SELESAI!</h2>
 
     <p>
-      Terima kasih sudah mendaftar menjadi
-      bagian dari keluarga besar ULTRAS BMR.
+      Permintaan pengiriman formulir telah mendapatkan
+      respons dari Google Forms.
     </p>
 
     <p>
-      Sekarang kamu bisa bergabung bersama
-      keluarga besar Ultras BMR melalui grup WhatsApp.
+      Silakan pastikan nama kamu sudah muncul
+      pada tab Respons Google Forms.
+    </p>
+
+    <p>
+      Jika data sudah tercatat, kamu bisa bergabung
+      bersama keluarga besar Ultras BMR melalui grup WhatsApp.
     </p>
 
     <a
@@ -368,43 +356,34 @@ textarea {
 // ===================================
 
 const form = document.getElementById("formDaftar");
-
 const tombol = document.getElementById("tombol");
-
 const hasil = document.getElementById("hasil");
-
 const frame = document.getElementById("googleFormFrame");
-
 const judulForm = document.getElementById("judulForm");
 
 let sedangMengirim = false;
-
-let waktuKirim = 0;
-
+let frameSiap = false;
 let batasWaktu;
 
-
-// MENERIMA RESPON GOOGLE FORMS
+// ===================================
+// PERSIAPAN GOOGLE FORM FRAME
+// ===================================
 
 frame.addEventListener("load", function() {
 
-  if (!sedangMengirim) return;
+  frameSiap = true;
 
-  if (Date.now() - waktuKirim < 1500) return;
+  if (!sedangMengirim) return;
 
   clearTimeout(batasWaktu);
 
   sedangMengirim = false;
 
-  // TAMPILKAN KONFIRMASI
+  // TAMPILKAN KONFIRMASI RESPONS
 
   form.hidden = true;
-
   judulForm.hidden = true;
-
   hasil.hidden = false;
-
-  // PINDAH KE BAGIAN KONFIRMASI
 
   hasil.scrollIntoView({
     behavior: "smooth",
@@ -413,8 +392,9 @@ frame.addEventListener("load", function() {
 
 });
 
-
+// ===================================
 // KETIKA SISWA MENDAFTAR
+// ===================================
 
 form.addEventListener("submit", function(e) {
 
@@ -428,15 +408,22 @@ form.addEventListener("submit", function(e) {
     return;
   }
 
+  if (!frameSiap) {
+    e.preventDefault();
+
+    alert(
+      "Mohon tunggu sebentar sampai sistem pendaftaran siap."
+    );
+
+    return;
+  }
+
   sedangMengirim = true;
 
-  waktuKirim = Date.now();
-
   tombol.disabled = true;
-
   tombol.textContent = "MENGIRIM DATA...";
 
-  // JIKA TIDAK ADA RESPON
+  // BATAS WAKTU PENGIRIMAN
 
   batasWaktu = setTimeout(function() {
 
@@ -449,15 +436,21 @@ form.addEventListener("submit", function(e) {
     tombol.textContent = "COBA DAFTAR LAGI →";
 
     alert(
-      "Belum dapat memastikan pengiriman formulir. " +
-      "Silakan periksa Google Forms sebelum mencoba lagi."
+      "Respons Google Forms belum terdeteksi. " +
+      "Silakan periksa tab Respons Google Forms " +
+      "sebelum mencoba mengirim ulang."
     );
 
-  }, 15000);
+  }, 30000);
 
 });
+
+// ===================================
+// SISTEM SELESAI
+// ===================================
 
 </script>
 
 </body>
-</html>
+  </html>
+  
