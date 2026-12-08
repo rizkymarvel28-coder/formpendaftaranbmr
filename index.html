@@ -1,175 +1,434 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Formulir Pendaftaran Ultras</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', Roboto, sans-serif;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ULTRAS BMR | Registration</title>
 
-    body {
-      background-color: #090d16;
-      color: #f8fafc;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      padding: 16px;
-      /* Memasang gambar bg-ultras sebagai latar belakang layar */
-      background: 
-        linear-gradient(rgba(9, 13, 22, 0.7), rgba(9, 13, 22, 0.85)),
-        url('bg-ultras.jpg') center/cover no-repeat fixed;
-    }
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-    /* KARTU FORMULIR DENGAN TRANSPARANSI GELAP & GLOWING BORDER */
-    .container {
-      background: rgba(15, 23, 42, 0.85);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      width: 100%;
-      max-width: 400px;
-      padding: 28px 24px;
-      border-radius: 18px;
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8), 0 0 15px rgba(245, 158, 11, 0.2);
-      border: 1px solid rgba(245, 158, 11, 0.45);
-    }
+body {
+  font-family: Arial, sans-serif;
+  color: white;
+  min-height: 100vh;
+  padding: 25px 15px;
 
-    .header {
-      text-align: center;
-      margin-bottom: 24px;
-    }
+  background:
+    linear-gradient(
+      rgba(0,0,0,0.42),
+      rgba(0,0,0,0.55)
+    ),
+    url("https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=1200")
+    center center / cover fixed no-repeat;
 
-    .header .badge {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 800;
-      letter-spacing: 2px;
-      color: #fbbf24;
-      text-transform: uppercase;
-      background: rgba(245, 158, 11, 0.15);
-      padding: 4px 12px;
-      border-radius: 20px;
-      border: 1px solid rgba(245, 158, 11, 0.4);
-      margin-bottom: 10px;
-    }
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
 
-    .header h2 {
-      font-size: 1.7rem;
-      font-weight: 900;
-      color: #ffffff;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      text-shadow: 0 2px 4px rgba(0,0,0,0.8);
-    }
+/* KOTAK UTAMA TRANSPARAN */
 
-    .header p {
-      font-size: 0.85rem;
-      color: #cbd5e1;
-      margin-top: 6px;
-      text-shadow: 0 1px 2px rgba(0,0,0,0.5);
-    }
+.container {
+  width: 100%;
+  max-width: 470px;
 
-    .form-group {
-      margin-bottom: 18px;
-    }
+  background: rgba(0,0,0,0.48);
 
-    label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-      color: #f59e0b;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-    }
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
 
-    input, textarea {
-      width: 100%;
-      padding: 12px 14px;
-      background: rgba(9, 13, 22, 0.9);
-      border: 1px solid #475569;
-      border-radius: 8px;
-      color: #ffffff;
-      font-size: 0.95rem;
-      outline: none;
-      transition: all 0.3s ease;
-    }
+  border: 1px solid rgba(255,255,255,0.38);
+  border-radius: 20px;
 
-    input:focus, textarea:focus {
-      border-color: #f59e0b;
-      box-shadow: 0 0 10px rgba(245, 158, 11, 0.5);
-    }
+  padding: 30px 23px;
 
-    textarea {
-      resize: vertical;
-      min-height: 95px;
-    }
+  box-shadow: 0 10px 40px rgba(0,0,0,0.35);
+}
 
-    button {
-      width: 100%;
-      padding: 14px;
-      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-      color: #090d16;
-      border: none;
-      border-radius: 8px;
-      font-weight: 800;
-      font-size: 1rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      cursor: pointer;
-      margin-top: 10px;
-      box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);
-      transition: all 0.2s ease;
-    }
+/* HEADER */
 
-    button:hover {
-      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
-      transform: translateY(-1px);
-    }
-  </style>
+.header {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.crown {
+  font-size: 38px;
+  margin-bottom: 10px;
+}
+
+.header h1 {
+  font-size: 38px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 3px;
+  text-shadow: 2px 3px 5px black;
+}
+
+.subtitle {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #ddd;
+  margin-top: 12px;
+}
+
+.line {
+  width: 65px;
+  height: 4px;
+  background: white;
+  margin: 22px auto;
+}
+
+.header h2 {
+  font-size: 25px;
+  font-style: italic;
+  margin-bottom: 15px;
+}
+
+.desc {
+  font-size: 14px;
+  color: #eee;
+  line-height: 1.8;
+}
+
+/* FORMULIR */
+
+.form-title {
+  font-size: 19px;
+  font-weight: bold;
+  border-left: 5px solid white;
+  padding-left: 12px;
+  margin-bottom: 25px;
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  margin: 22px 0 10px;
+  font-weight: 500;
+}
+
+/* INPUT TRANSPARAN */
+
+input, textarea {
+  width: 100%;
+  padding: 16px;
+
+  background: rgba(255,255,255,0.10);
+
+  border: 1px solid rgba(255,255,255,0.38);
+  border-radius: 10px;
+
+  color: white;
+  font-size: 15px;
+
+  outline: none;
+  font-family: Arial;
+}
+
+input:focus, textarea:focus {
+  border-color: white;
+  background: rgba(255,255,255,0.16);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: rgba(255,255,255,0.65);
+}
+
+textarea {
+  height: 125px;
+  resize: vertical;
+}
+
+/* TOMBOL DAFTAR */
+
+.submit {
+  width: 100%;
+  padding: 18px;
+
+  margin-top: 28px;
+
+  background: white;
+  color: black;
+
+  border: none;
+  border-radius: 9px;
+
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 1px;
+
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.submit:active {
+  transform: scale(0.98);
+}
+
+.submit:disabled {
+  opacity: 0.6;
+}
+
+/* HASIL PENDAFTARAN */
+
+.hasil {
+  margin-top: 25px;
+  padding: 23px 17px;
+
+  background: rgba(0,0,0,0.48);
+
+  border: 1px solid rgba(255,255,255,0.4);
+  border-radius: 12px;
+
+  text-align: center;
+}
+
+.hasil h2 {
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+.hasil p {
+  color: #eee;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 22px;
+}
+
+.wa-button {
+  display: block;
+  width: 100%;
+
+  background: #16a34a;
+  color: white;
+
+  padding: 17px;
+  border-radius: 9px;
+
+  font-size: 13px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+/* FOOTER */
+
+.footer {
+  text-align: center;
+  font-size: 10px;
+  color: #ddd;
+  letter-spacing: 2px;
+  margin-top: 32px;
+  line-height: 1.8;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* TAMPILAN HP */
+
+@media(max-width:480px) {
+  body {
+    padding: 18px 12px;
+  }
+
+  .container {
+    padding: 27px 19px;
+  }
+
+  .header h1 {
+    font-size: 34px;
+  }
+}
+
+</style>
 </head>
+
 <body>
 
-  <div class="container">
-    <div class="header">
-      <span class="badge">MATCHDAY SUPPORTER</span>
-      <h2>FORMULIR PENDAFTARAN</h2>
-      <p>Isi data diri untuk pendataan anggota & ID Card</p>
-    </div>
+<div class="container">
 
-    <!-- LINK ACTION OTOMATIS KE GOOGLE FORM -->
-    <form id="ultrasForm" action="https://docs.google.com/forms/d/e/1FAIpQLSdylEneS3Wty9qZ1y3HLFBoYTO-DvhyX4lnMcGmNT4ENrpd7g/formResponse" method="POST" target="hidden_iframe" onsubmit="submitted=true;">
-      
-      <div class="form-group">
-        <label for="nama">Nama Lengkap</label>
-        <input type="text" id="nama" name="entry.582073117" placeholder="Contoh: Ahmad Rizky" required>
-      </div>
+  <div class="header">
 
-      <div class="form-group">
-        <label for="kelas">Kelas</label>
-        <input type="text" id="kelas" name="entry.435900859" placeholder="Contoh: XI TJKT 3" required>
-      </div>
+    <div class="crown">♛</div>
 
-      <div class="form-group">
-        <label for="alasan">Alasan Bergabung</label>
-        <textarea id="alasan" name="entry.319953792" placeholder="Tuliskan alasan ingin bergabung..." required></textarea>
-      </div>
+    <h1>ULTRAS BMR</h1>
 
-      <button type="submit">KIRIM DATA</button>
-    </form>
+    <p class="subtitle">
+      FORMULIR PENDAFTARAN ANGGOTA
+    </p>
 
-    <!-- Invisible iframe agar halaman tidak berpindah saat dikirim -->
-    <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;" onload="if(submitted){alert('Pendaftaran Berhasil Terkirim!'); document.getElementById('ultrasForm').reset();}"></iframe>
+    <div class="line"></div>
+
+    <h2>JOIN THE FAMILY</h2>
+
+    <p class="desc">
+      Jadilah bagian dari keluarga besar Ultras BMR.
+      Isi formulir untuk bergabung bersama kami.
+    </p>
+
   </div>
 
-  <script>
-    var submitted = false;
-  </script>
+  <div class="form-title">
+    FORMULIR PENDAFTARAN
+  </div>
+
+  <form id="formDaftar">
+
+    <label>Nama Lengkap</label>
+
+    <input
+      type="text"
+      id="nama"
+      placeholder="Masukkan nama lengkap"
+      maxlength="100"
+      required
+    >
+
+    <label>Kelas</label>
+
+    <input
+      type="text"
+      id="kelas"
+      placeholder="Contoh: XI TJKT 2"
+      maxlength="30"
+      required
+    >
+
+    <label>Alasan Mengikuti Ultras BMR</label>
+
+    <textarea
+      id="alasan"
+      placeholder="Mengapa kamu ingin bergabung?"
+      maxlength="1000"
+      required
+    ></textarea>
+
+    <button
+      class="submit"
+      id="tombol"
+      type="submit"
+    >
+      DAFTAR SEKARANG →
+    </button>
+
+  </form>
+
+  <div class="hasil" id="hasil" hidden>
+
+    <h2>✓ PENDAFTARAN TERKIRIM!</h2>
+
+    <p>
+      Terima kasih sudah mendaftar.
+      Selamat datang di keluarga besar Ultras BMR!
+    </p>
+
+    <a
+      href="#"
+      class="wa-button"
+      id="linkGrup"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      BERGABUNG KE GRUP WHATSAPP
+    </a>
+
+  </div>
+
+  <div class="footer">
+    ULTRAS BMR<br>
+    SOLIDARITAS TANPA BATAS
+  </div>
+
+</div>
+
+<script>
+
+// ==================================
+// PENGATURAN WEBSITE
+// ==================================
+
+// URL GOOGLE APPS SCRIPT
+const URL_SCRIPT = "MASUKKAN_URL_APPS_SCRIPT";
+
+// LINK GRUP WHATSAPP
+const LINK_GRUP = "MASUKKAN_LINK_GRUP_WA";
+
+// ==================================
+// SISTEM PENDAFTARAN
+// ==================================
+
+const form = document.getElementById("formDaftar");
+const tombol = document.getElementById("tombol");
+const hasil = document.getElementById("hasil");
+
+form.addEventListener("submit", async function(e) {
+
+  e.preventDefault();
+
+  const nama = document.getElementById("nama").value.trim();
+  const kelas = document.getElementById("kelas").value.trim();
+  const alasan = document.getElementById("alasan").value.trim();
+
+  if (!nama || !kelas || !alasan) {
+    alert("Mohon lengkapi semua data!");
+    return;
+  }
+
+  if (
+    URL_SCRIPT.includes("MASUKKAN_URL") ||
+    LINK_GRUP.includes("MASUKKAN_LINK")
+  ) {
+    alert("Pengaturan website belum dilengkapi!");
+    return;
+  }
+
+  tombol.disabled = true;
+  tombol.textContent = "MENGIRIM DATA...";
+
+  try {
+
+    const data = new URLSearchParams();
+
+    data.append("nama", nama);
+    data.append("kelas", kelas);
+    data.append("alasan", alasan);
+
+    await fetch(URL_SCRIPT, {
+      method: "POST",
+      mode: "no-cors",
+      body: data
+    });
+
+    // Permintaan terkirim.
+    // Mode no-cors tidak dapat memverifikasi
+    // apakah data benar-benar tersimpan.
+
+    document.getElementById("linkGrup").href = LINK_GRUP;
+
+    form.hidden = true;
+    hasil.hidden = false;
+
+  } catch(error) {
+
+    alert("Pengiriman gagal. Silakan coba lagi.");
+
+    tombol.disabled = false;
+    tombol.textContent = "DAFTAR SEKARANG →";
+
+  }
+
+});
+
+</script>
 
 </body>
 </html>
